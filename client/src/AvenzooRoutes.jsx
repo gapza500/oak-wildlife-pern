@@ -3,42 +3,42 @@ import { Link, useSearchParams } from 'react-router-dom';
 import './avenzoo-routes.css';
 
 const ZONES = {
-  wildlife: '�Ҿ����ѵ������',
-  awareness: '�ĵԡ������������ѵ������������',
+  wildlife: 'ภาพรวมสัตว์ป่าไทย',
+  awareness: 'พฤติกรรมที่ทำร้ายสัตว์โดยไม่รู้ตัว',
 };
 
 const QUIZ = [
   {
-    question: '���ͧ�Ѻ�ҹ�ѹ�֡�� 131 ����㹻� 2558 ��� 493 ����㹻� 2559 ������ҹ��ѡ�ҹ��١��ͧ?',
-    answers: ['�ӹǹ����������� 362 ���', '�繨ӹǹ���駷����ͧ�ѹ�֡�� �����ӹǹ����', '���ͷء��Ƕ١�ѹ�֡�ú����'],
+    question: 'กล้องทับลานบันทึกได้ 131 ครั้งในปี 2558 และ 493 ครั้งในปี 2559 ข้อใดอ่านหลักฐานได้ถูกต้อง?',
+    answers: ['จำนวนเสือเพิ่มขึ้น 362 ตัว', 'เป็นจำนวนครั้งที่กล้องบันทึกได้ ไม่ใช่จำนวนเสือ', 'เสือทุกตัวถูกบันทึกครบแล้ว'],
     correct: 1,
-    note: '�ӹǹ�ش��駡��ͧ��Ф׹���Ǩ��ҧ�ѹ �֧�����դ����繨ӹǹ���������������Ъҡ��µç',
+    note: 'จำนวนจุดตั้งกล้องและคืนสำรวจต่างกัน จึงห้ามตีความเป็นจำนวนเสือหรือแนวโน้มประชากรโดยตรง',
   },
   {
-    question: '����;��ѵ���������ҧ�ѡ�Թ����� ���㴪���Ŵ�š�з����ԧ?',
-    answers: ['�����ɪ��������', '������������ѵ����§��������', '���������Т�С�Ѻ������'],
+    question: 'เมื่อพบสัตว์ป่าระหว่างพักกินอาหาร สิ่งใดช่วยลดผลกระทบได้จริง?',
+    answers: ['ทิ้งเศษชิ้นเล็กไว้', 'ยื่นอาหารให้สัตว์เพียงครั้งเดียว', 'เก็บอาหารและขยะกลับให้หมด'],
     correct: 2,
-    note: '�������÷�����ѵ���鹡Ѻ����èҡ���� ������������������µç',
+    note: 'เศษอาหารทำให้สัตว์คุ้นกับอาหารจากคนได้ แม้เราไม่ได้ยื่นให้โดยตรง',
   },
   {
-    question: '����Ţ ���鹷��˭�ҷ��Ŕ ��� ��������������� �����ҹ���ҧ��?',
-    answers: ['�繤���˹������͸Ժ�¤����Ե�', '����繤�һ�Ъҡþ��ٹ��', '��᷹�ӹǹ���ٹ��ѹ���ѹ��'],
+    question: 'ตัวเลข “พื้นที่หญ้าทะเล” และ “ความปกคลุมเฉลี่ย” ควรอ่านอย่างไร?',
+    answers: ['เป็นคนละหน่วยและอธิบายคนละมิติ', 'รวมเป็นค่าประชากรพะยูนได้', 'ใช้แทนจำนวนพะยูนในอันดามันได้'],
     correct: 0,
-    note: '��鹷����Ф����������繢����Ŷ������� �����ӹǹ���ٹ ��е���Ţ�дѺ�����������Ңͧ����Ҵ˹�����',
+    note: 'พื้นที่และความปกคลุมเป็นข้อมูลถิ่นอาศัย ไม่ใช่จำนวนพะยูน และตัวเลขระดับประเทศไม่ใช่ค่าของชายหาดหนึ่งแห่ง',
   },
 ];
 
 function Shell({ title, eyebrow, children }) {
   return (
     <main className="av-page">
-      <a className="av-skip" href="#av-main">�����������</a>
+      <a className="av-skip" href="#av-main">ข้ามไปเนื้อหา</a>
       <header className="av-header">
         <Link className="av-wordmark" to="/home">Avenzoo<span aria-hidden="true">.</span></Link>
-        <nav aria-label="��ǹ��ѡ">
-          <Link to="/">Ἱ���</Link>
-          <Link to="/animals">�ѵ��</Link>
-          <Link to="/quiz">���ǹ</Link>
-          <Link to="/passport">��ش��������</Link>
+        <nav aria-label="ส่วนหลัก">
+          <Link to="/">แผนที่</Link>
+          <Link to="/animals">สัตว์</Link>
+          <Link to="/quiz">ทบทวน</Link>
+          <Link to="/passport">สมุดเยี่ยมชม</Link>
         </nav>
       </header>
       <section className="av-title" id="av-main" tabIndex="-1">
@@ -52,20 +52,20 @@ function Shell({ title, eyebrow, children }) {
 
 function HomeRoute() {
   return (
-    <Shell eyebrow="�Է��ȡ���ѵ������" title="���Ǩ�ҡʶҹ��� ���Ǥ����Դ����ͧ">
+    <Shell eyebrow="นิทรรศการสัตว์ป่าไทย" title="สำรวจจากสถานที่ แล้วค่อยเปิดเรื่อง">
       <section className="av-home-grid">
         <figure className="av-home-scene">
-          <img src="/preview/exhibit/images/nong-phak-chi.jpg" alt="���ѧࡵ��ó�˹ͧ�ѡ�� �ͧ��ҹ�ҧ�Թ��з��˭��" />
-          <figcaption>���ѧࡵ��ó�˹ͧ�ѡ�� ? �Ҿ��Сͺʶҹ����ԧ������ôԵ�����ͧ�Ѵ�ʴ�</figcaption>
+          <img src="/preview/exhibit/images/nong-phak-chi.jpg" alt="หอสังเกตการณ์หนองผักชี มองผ่านทางเดินและทุ่งหญ้า" />
+          <figcaption>หอสังเกตการณ์หนองผักชี · ภาพประกอบสถานที่จริงพร้อมเครดิตในเรื่องจัดแสดง</figcaption>
         </figure>
         <div className="av-home-copy">
-          <p>������ҡἹ���Է��ȡ��ˡ�ش ��ҹ��ѡ�ҹ�ѵ��������мŨҡ�ĵԡ����� �����纺ѹ�֡����������������������������ͧ�����ҹ��</p>
+          <p>เริ่มจากแผนที่นิทรรศการหกจุด อ่านหลักฐานสัตว์ป่าไทยและผลจากพฤติกรรมคน แล้วเก็บบันทึกการเยี่ยมชมไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
           <div className="av-destinations">
-            <Link className="av-primary" to="/">�ԴἹ���Է��ȡ�� <span aria-hidden="true"></span></Link>
-            <Link to="/animals">�����ѵ���������ͧ�Ѵ�ʴ� <span aria-hidden="true"></span></Link>
-            <Link to="/ar">�ͧ���ͧ�ѵ�� 2 �Ե� <span aria-hidden="true"></span></Link>
-            <Link to="/quiz">���ǹ�����ҹ��ѡ�ҹ <span aria-hidden="true"></span></Link>
-            <Link to="/passport">�Դ��ش���������ԨԷ�� <span aria-hidden="true"></span></Link>
+            <Link className="av-primary" to="/">เปิดแผนที่นิทรรศการ <span aria-hidden="true">→</span></Link>
+            <Link to="/animals">ค้นหาสัตว์และเรื่องจัดแสดง <span aria-hidden="true">→</span></Link>
+            <Link to="/ar">ลองกล้องสัตว์ 2 มิติ <span aria-hidden="true">→</span></Link>
+            <Link to="/quiz">ทบทวนการอ่านหลักฐาน <span aria-hidden="true">→</span></Link>
+            <Link to="/passport">เปิดสมุดเยี่ยมชมดิจิทัล <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>
@@ -83,7 +83,7 @@ function useExhibits() {
         return response.json();
       })
       .then((payload) => { if (!cancelled) setState({ loading: false, exhibits: payload.exhibits || [], error: '' }); })
-      .catch(() => { if (!cancelled) setState({ loading: false, exhibits: [], error: '��Ŵ��¡�èѴ�ʴ������㹢�й��' }); });
+      .catch(() => { if (!cancelled) setState({ loading: false, exhibits: [], error: 'โหลดรายการจัดแสดงไม่ได้ในขณะนี้' }); });
     return () => { cancelled = true; };
   }, []);
   return state;
@@ -107,28 +107,28 @@ function AnimalsRoute() {
   }
 
   return (
-    <Shell eyebrow="�鹨ҡ������ PostgreSQL" title="�ѵ���������ͧ�Ѵ�ʴ�">
-      <section className="av-filters" aria-label="��ǡ�ͧ��¡���ѵ��">
-        <label>����<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="�� ���� ���ٹ �����" /></label>
+    <Shell eyebrow="ค้นจากข้อมูล PostgreSQL" title="สัตว์และเรื่องจัดแสดง">
+      <section className="av-filters" aria-label="ตัวกรองรายการสัตว์">
+        <label>ค้นหา<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="เช่น เสือ พะยูน อาหาร" /></label>
         <fieldset>
-          <legend>���͡⫹</legend>
-          {[['all', '������'], ...Object.entries(ZONES)].map(([value, label]) => (
+          <legend>เลือกโซน</legend>
+          {[['all', 'ทั้งหมด'], ...Object.entries(ZONES)].map(([value, label]) => (
             <button type="button" aria-pressed={zone === value} onClick={() => chooseZone(value)} key={value}>{label}</button>
           ))}
         </fieldset>
       </section>
-      {loading && <p role="status">���ѧ��Ŵ��¡�Å</p>}
+      {loading && <p role="status">กำลังโหลดรายการ…</p>}
       {error && <p className="av-error" role="alert">{error}</p>}
       {!loading && !error && (
         <section className="av-exhibit-list" aria-live="polite">
-          <h2>{filtered.length} ����ͧ��辺</h2>
+          <h2>{filtered.length} เรื่องที่พบ</h2>
           <div>
             {filtered.map((item) => (
               <article key={item.slug}>
                 <p>{ZONES[item.zone]}</p>
                 <h3>{item.title}</h3>
                 <span>{item.map_region}</span>
-                <Link to={`/exhibits/${item.slug}`}>�Դ����ͧ��Ἱ��� <span aria-hidden="true"></span></Link>
+                <Link to={`/exhibits/${item.slug}`}>เปิดเรื่องบนแผนที่ <span aria-hidden="true">→</span></Link>
               </article>
             ))}
           </div>
@@ -161,26 +161,26 @@ function QuizRoute() {
   function restart() { setStep(0); setAnswers([]); }
 
   return (
-    <Shell eyebrow="������ṹ�ѭ��" title="���ǹ�����ҹ��ѡ�ҹ">
+    <Shell eyebrow="ไม่ใช่คะแนนบัญชี" title="ทบทวนการอ่านหลักฐาน">
       <section className="av-quiz">
         {!finished ? (
           <>
-            <p>��� {step + 1} �ҡ {QUIZ.length}</p>
+            <p>ข้อ {step + 1} จาก {QUIZ.length}</p>
             <h2>{QUIZ[step].question}</h2>
             <div className="av-answer-list">
               {QUIZ[step].answers.map((answerText, index) => <button type="button" key={answerText} onClick={() => answer(index)}>{answerText}</button>)}
             </div>
-            {step > 0 && <p className="av-explanation"><strong>��͡�͹˹��:</strong> {QUIZ[step - 1].note}</p>}
+            {step > 0 && <p className="av-explanation"><strong>ข้อก่อนหน้า:</strong> {QUIZ[step - 1].note}</p>}
           </>
         ) : (
           <div className="av-result" role="status">
-            <p>���ͺ���</p>
+            <p>ผลรอบนี้</p>
             <strong>{score} / {QUIZ.length}</strong>
             <p>{QUIZ.at(-1).note}</p>
-            <button type="button" onClick={restart}>��������ǹ����</button>
+            <button type="button" onClick={restart}>เริ่มทบทวนใหม่</button>
           </div>
         )}
-        {last && <p className="av-last-result">������ش������������: {last.score}/{last.total}</p>}
+        {last && <p className="av-last-result">ผลล่าสุดในเบราว์เซอร์นี้: {last.score}/{last.total}</p>}
       </section>
     </Shell>
   );
@@ -193,7 +193,7 @@ function PassportRoute() {
     try { return JSON.parse(localStorage.getItem('oak-digital-visits-v1')) || []; } catch { return []; }
   });
   const visible = exhibits.filter((item) => `${item.title} ${item.short_label}`.toLocaleLowerCase('th').includes(query.trim().toLocaleLowerCase('th')));
-  const badges = [visited.length >= 1 && '��������Ǩ', visited.length >= 3 && '��ҹ�������', visited.length >= 6 && '�úˡ����ͧ'].filter(Boolean);
+  const badges = [visited.length >= 1 && 'เริ่มสำรวจ', visited.length >= 3 && 'อ่านข้ามถิ่น', visited.length >= 6 && 'ครบหกเรื่อง'].filter(Boolean);
 
   function markVisited(slug) {
     const next = [...new Set([...visited, slug])];
@@ -202,23 +202,23 @@ function PassportRoute() {
   }
 
   return (
-    <Shell eyebrow="����������������ҹ��" title="��ش���������ԨԷ��">
+    <Shell eyebrow="เก็บในเบราว์เซอร์นี้เท่านั้น" title="สมุดเยี่ยมชมดิจิทัล">
       <section className="av-passport-summary">
-        <p><strong>{visited.length}</strong> / {exhibits.length || 6} ����ͧ�������׹�ѹ�������������</p>
-        <div aria-label="��ҷ�����Ѻ">{badges.length ? badges.map((badge) => <span key={badge}>{badge}</span>) : <span>�ѧ����յ��</span>}</div>
+        <p><strong>{visited.length}</strong> / {exhibits.length || 6} เรื่องที่ผู้ชมยืนยันว่าได้เยี่ยมชม</p>
+        <div aria-label="ตราที่ได้รับ">{badges.length ? badges.map((badge) => <span key={badge}>{badge}</span>) : <span>ยังไม่มีตรา</span>}</div>
       </section>
-      <label className="av-passport-search">��������ͧ<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
-      {loading && <p role="status">���ѧ��Ŵ��¡�Å</p>}
+      <label className="av-passport-search">ค้นหาเรื่อง<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+      {loading && <p role="status">กำลังโหลดรายการ…</p>}
       {error && <p className="av-error" role="alert">{error}</p>}
       <section className="av-stamps">
         {visible.map((item) => {
           const done = visited.includes(item.slug);
           return (
             <article key={item.slug} className={done ? 'is-visited' : ''}>
-              <span aria-hidden="true">{done ? '?' : '	'}</span>
+              <span aria-hidden="true">{done ? '✓' : '○'}</span>
               <div><h2>{item.short_label}</h2><p>{item.map_region}</p></div>
-              <Link to={`/exhibits/${item.slug}`}>�Դ����ͧ</Link>
-              <button type="button" disabled={done} onClick={() => markVisited(item.slug)}>{done ? '������������' : '�ѹ�֡���������������'}</button>
+              <Link to={`/exhibits/${item.slug}`}>เปิดเรื่อง</Link>
+              <button type="button" disabled={done} onClick={() => markVisited(item.slug)}>{done ? 'เยี่ยมชมแล้ว' : 'บันทึกว่าเยี่ยมชมแล้ว'}</button>
             </article>
           );
         })}
@@ -234,4 +234,3 @@ export default function AvenzooFeatureRouter({ pathname }) {
   if (pathname === '/passport') return <PassportRoute />;
   return null;
 }
-

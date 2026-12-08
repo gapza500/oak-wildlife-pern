@@ -78,12 +78,11 @@ const chiangMai = await json('/api/support-venues', {
   method: 'POST',
   headers: { 'content-type': 'application/json', cookie: curatorCookie, 'x-csrf-token': curatorLogin.body.csrf },
   body: JSON.stringify({
-    slug: 'chiang-mai', name: '�ǹ�ѵ����§����', region_label: '��§����',
+    slug: 'chiang-mai', name: 'สวนสัตว์เชียงใหม่', region_label: 'เชียงใหม่',
     latitude: 18.811, longitude: 98.947, official_url: 'https://chiangmai.zoothailand.org/',
-    independence_notice: '����������� �������᷹���;ѹ��Եâͧ�ǹ�ѵ��',
+    independence_notice: 'ข้อมูลอิสระ ไม่ใช่ตัวแทนหรือพันธมิตรของสวนสัตว์',
   }),
 });
 assert([201, 409].includes(chiangMai.response.status));
 
 console.log(JSON.stringify({ pass: true, checks: 12, canonical, pendingHiddenUntilApproval: true, chiangMaiStatus: chiangMai.response.status }));
-

@@ -15,8 +15,8 @@ import VisitorInfoRoutes from './VisitorInfoRoutes';
 import CommunityRoutes from './CommunityRoutes';
 
 const zoneNames = {
-  wildlife: '�Ҿ����ѵ������',
-  awareness: '�ĵԡ������������ѵ������������',
+  wildlife: 'ภาพรวมสัตว์ป่าไทย',
+  awareness: 'พฤติกรรมที่ทำร้ายสัตว์โดยไม่รู้ตัว',
 };
 
 // React Router can remount App while history is traversed. Keep the one pending
@@ -25,15 +25,15 @@ const zoneNames = {
 // a route slug always provides the durable station fallback.
 let pendingMapFocus = null;
 
-// �ش����ҹ����ʶҹ���������ͧ�дѺ��鹷�� �����ԡѴ���ѵ��
+// จุดเหล่านี้คือสถานีเล่าเรื่องระดับพื้นที่ ไม่ใช่พิกัดพบสัตว์
 /* C6 legacy percentage positions are retained only as migration context.
 const stationMetaLegacy = {
-  'camera-tower': { code: 'A1', region: '��ҵ��ѹ�͡', short: '���� ? ���ͧ���', x: 72, y: 38 },
-  seagrass: { code: 'A2', region: '��½���ѹ���ѹ', short: '���ٹ ? ˭�ҷ���', x: 35, y: 71, featured: true },
-  'songkhla-dolphin': { code: 'A3', region: '�����Һʧ���', short: '���� ? �����Һ', x: 72, y: 80, labelSide: 'left' },
-  'rest-table': { code: 'B1', region: '��»�����˭�', short: '�ԧ ? ����èҡ��', x: 49, y: 30, featured: true, labelSide: 'left' },
-  'dark-beach': { code: 'B2', region: '��½�觵��ѹ��', short: '��� ? �ʧ����Ҵ', x: 31, y: 84, labelSide: 'left' },
-  'elephant-road': { code: 'B3', region: '�ǻ�ҵ��ѹ�͡', short: '��ҧ ? ������', x: 68, y: 21, labelSide: 'left' },
+  'camera-tower': { code: 'A1', region: 'ป่าตะวันออก', short: 'เสือ · กล้องป่า', x: 72, y: 38 },
+  seagrass: { code: 'A2', region: 'ชายฝั่งอันดามัน', short: 'พะยูน · หญ้าทะเล', x: 35, y: 71, featured: true },
+  'songkhla-dolphin': { code: 'A3', region: 'ทะเลสาบสงขลา', short: 'โลมา · ทะเลสาบ', x: 72, y: 80, labelSide: 'left' },
+  'rest-table': { code: 'B1', region: 'ชายป่าเขาใหญ่', short: 'ลิง · อาหารจากคน', x: 49, y: 30, featured: true, labelSide: 'left' },
+  'dark-beach': { code: 'B2', region: 'ชายฝั่งตะวันตก', short: 'เต่า · แสงชายหาด', x: 31, y: 84, labelSide: 'left' },
+  'elephant-road': { code: 'B3', region: 'แนวป่าตะวันออก', short: 'ช้าง · ถนนป่า', x: 68, y: 21, labelSide: 'left' },
 };
 */
 
@@ -47,15 +47,15 @@ function MapScene({ exhibits, onOpen, activeSlug, activeDetail, buttonRefs, supp
   return (
     <section className="map-stage" aria-labelledby="map-title">
       <header className="stage-heading">
-        <h1 id="map-title">��ҹ�������<br /><span className="no-break">�ҡ��蹷������</span></h1>
-        <p>��� ��Ө״ ��Ъ�½�� ��ͨش������ͧ����ͧ��������ͧ</p>
+        <h1 id="map-title">อ่านประเทศไทย<br /><span className="no-break">จากถิ่นที่อยู่</span></h1>
+        <p>ป่า น้ำจืด และชายฝั่ง คือจุดเริ่มของเรื่องแต่ละเรื่อง</p>
       </header>
 
-      <div className="atlas" aria-label="Ἱ���Է��ȡ�ú����Ի������">
+      <div className="atlas" aria-label="แผนที่นิทรรศการบนภูมิประเทศไทย">
         <img
           className="relief-map"
           src="/preview/exhibit/images/thailand-natural-earth-c7.png"
-          alt="�Ҿ���Ի��������������Ҥ��ҧ��§ �¡��鹴Թ�����Ǩҡ�����չ���Թ�����鹪�½��"
+          alt="ภาพภูมิประเทศไทยและภูมิภาคข้างเคียง แยกพื้นดินสีเขียวจากทะเลสีน้ำเงินตามเส้นชายฝั่ง"
         />
 
         <svg className="country-borders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -76,7 +76,7 @@ function MapScene({ exhibits, onOpen, activeSlug, activeDetail, buttonRefs, supp
           );
         })}
 
-        <div className="stations" aria-label="ʶҹըѴ�ʴ�ˡ�ش">
+        <div className="stations" aria-label="สถานีจัดแสดงหกจุด">
           {mapStops.map((exhibit) => {
             const meta = stationMeta[exhibit.slug];
             const point = projectGeoPoint(meta);
@@ -132,20 +132,20 @@ function MapScene({ exhibits, onOpen, activeSlug, activeDetail, buttonRefs, supp
       </div>
 
       <div className="stage-tools">
-        <div className="zone-key" aria-label="��͸Ժ�»�����ʶҹ�">
-          <span><i className="key-a" /> A ��ѡ�ҹ�ѵ����</span>
-          <span><i className="key-b" /> B �ĵԡ�����</span>
+        <div className="zone-key" aria-label="คำอธิบายประเภทสถานี">
+          <span><i className="key-a" /> A หลักฐานสัตว์ป่า</span>
+          <span><i className="key-b" /> B พฤติกรรมคน</span>
         </div>
       </div>
 
       <div className="map-utilities">
-        <nav className="exhibit-directory" aria-label="��¡�èѴ�ʴ���� 6 �ش">
-          <p className="directory-title">��¡�èѴ�ʴ�</p>
+        <nav className="exhibit-directory" aria-label="รายการจัดแสดงทั้ง 6 จุด">
+          <p className="directory-title">รายการจัดแสดง</p>
           <ol>
             {exhibits.map((exhibit) => (
               <li key={exhibit.slug}>
                 <button type="button" onClick={(event) => onOpen(exhibit.slug, event.currentTarget)}>
-                  {stationMeta[exhibit.slug]?.code} ? {exhibit.short_label}
+                  {stationMeta[exhibit.slug]?.code} · {exhibit.short_label}
                 </button>
               </li>
             ))}
@@ -154,18 +154,18 @@ function MapScene({ exhibits, onOpen, activeSlug, activeDetail, buttonRefs, supp
         <SupportLayerToggle enabled={support.enabled} onChange={support.onToggle} />
       </div>
 
-      <footer className="map-attribution" aria-label="�ôԵ��ТͺࢵἹ���">
-        <span>Natural Earth 1:10m ? �ѧ�Է��ȡ������� ���������š�þ��ѵ�����;ԡѴ�ѵ��</span>
-        <span className="position-sources">����ҵ��˹�: {Object.values(stationMeta).map((meta, index) => (
-          <span key={meta.code}>{index > 0 ? ' ? ' : ''}<a href={meta.sourceUrl} target="_blank" rel="noreferrer">{meta.code}</a></span>
+      <footer className="map-attribution" aria-label="เครดิตและขอบเขตแผนที่">
+        <span>Natural Earth 1:10m · ผังนิทรรศการสมมติ ไม่ใช่ข้อมูลการพบสัตว์หรือพิกัดสัตว์</span>
+        <span className="position-sources">ที่มาตำแหน่ง: {Object.values(stationMeta).map((meta, index) => (
+          <span key={meta.code}>{index > 0 ? ' · ' : ''}<a href={meta.sourceUrl} target="_blank" rel="noreferrer">{meta.code}</a></span>
         ))}</span>
         {activeDetail && (
           <span className="active-story-sources">
             <span>{activeDetail.evidence_note}</span>
             <span>
-              ���觢�����: {activeDetail.sources.map((source, index) => (
+              แหล่งข้อมูล: {activeDetail.sources.map((source, index) => (
                 <span key={`${source.url}-${source.label}`}>
-                  {index > 0 ? ' ? ' : ''}<a href={source.url} target="_blank" rel="noreferrer">{source.label}</a>
+                  {index > 0 ? ' · ' : ''}<a href={source.url} target="_blank" rel="noreferrer">{source.label}</a>
                 </span>
               ))}
             </span>
@@ -187,7 +187,7 @@ function ExhibitPanel({ detail, loadingDetail, detailError, onClose, panelRef })
         <article className="exhibit-story">
           <div className="panel-topline">
             <p className="eyebrow">{zoneNames[detail.zone]}</p>
-            <button className="close-button" type="button" onClick={onClose} aria-label="�Դ��������´��С�Ѻ���Ἱ���">�Դ</button>
+            <button className="close-button" type="button" onClick={onClose} aria-label="ปิดรายละเอียดและกลับสู่แผนที่">ปิด</button>
           </div>
           <p className="place-kicker">{stationMeta[detail.slug]?.region}</p>
           <h2 tabIndex="-1" id="story-heading">{detail.title}</h2>
@@ -196,14 +196,14 @@ function ExhibitPanel({ detail, loadingDetail, detailError, onClose, panelRef })
             <img src={detail.image_path} alt={detail.image_alt} />
             <figcaption>
               {photoSource
-                ? <>�Ҿ��Сͺ: {photoSource.photographer || photoSource.label} ? {photoSource.license || photoSource.location_note}</>
-                : '�Ҿ��Сͺ�ҡ������ҧ�ԧ�ͧ�Է��ȡ��'}
+                ? <>ภาพประกอบ: {photoSource.photographer || photoSource.label} · {photoSource.license || photoSource.location_note}</>
+                : 'ภาพประกอบจากแหล่งอ้างอิงของนิทรรศการ'}
             </figcaption>
           </figure>
 
           <p className="story-question">{detail.question}</p>
           {detail.display_facts?.length > 0 && (
-            <section className="fact-strip" aria-label={detail.facts_context || '����Ţ�Ӥѭ'}>
+            <section className="fact-strip" aria-label={detail.facts_context || 'ตัวเลขสำคัญ'}>
               {detail.facts_context && <p>{detail.facts_context}</p>}
               <div>
                 {detail.display_facts.map((fact) => (
@@ -219,19 +219,19 @@ function ExhibitPanel({ detail, loadingDetail, detailError, onClose, panelRef })
           <p className="story-body">{detail.story}</p>
           {detail.action_text && (
             <section className="action-note">
-              <h3>��觷�����</h3>
+              <h3>สิ่งที่ทำได้</h3>
               <p>{detail.action_text}</p>
             </section>
           )}
         </article>
       )}
 
-      {loadingDetail && <p className="panel-status">���ѧ�Դ����ͧ�ҡ PostgreSQL�</p>}
+      {loadingDetail && <p className="panel-status">กำลังเปิดเรื่องจาก PostgreSQL…</p>}
       {detailError && (
         <div className="panel-error" role="alert">
-          <h2>�Դ����ͧ��������</h2>
+          <h2>เปิดเรื่องนี้ไม่ได้</h2>
           <p>{detailError}</p>
-          <button type="button" onClick={onClose}>��ѺἹ���</button>
+          <button type="button" onClick={onClose}>กลับแผนที่</button>
         </div>
       )}
     </aside>
@@ -266,14 +266,15 @@ export default function App() {
     let cancelled = false;
     fetch('/api/exhibits')
       .then((response) => {
-        if (!response.ok) throw new Error('API �������');
+        if (!response.ok) throw new Error('API ไม่พร้อม');
         return response.json();
       })
       .then((payload) => { if (!cancelled) setExhibits(payload.exhibits); })
-      .catch(() => { if (!cancelled) setListError('��ŴἹ���Է��ȡ�èҡ�ҹ����������� ��س��ͧ����'); });
+      .catch(() => { if (!cancelled) setListError('โหลดแผนที่นิทรรศการจากฐานข้อมูลไม่ได้ กรุณาลองใหม่'); });
     return () => { cancelled = true; };
   }, []);
 
+  // Refresh the member CSRF state when returning from the dedicated login route.
   useEffect(() => {
     let cancelled = false;
     Promise.all([
@@ -286,7 +287,7 @@ export default function App() {
       }
     });
     return () => { cancelled = true; };
-  }, []);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!slug) {
@@ -301,8 +302,8 @@ export default function App() {
     setDetailError('');
     fetch(`/api/exhibits/${encodeURIComponent(slug)}`)
       .then(async (response) => {
-        if (response.status === 404) throw new Error('��辺�ش�Ѵ�ʴ����');
-        if (!response.ok) throw new Error('API ���Ͱҹ�������������');
+        if (response.status === 404) throw new Error('ไม่พบจุดจัดแสดงนี้');
+        if (!response.ok) throw new Error('API หรือฐานข้อมูลไม่พร้อม');
         return response.json();
       })
       .then((payload) => {
@@ -438,9 +439,9 @@ export default function App() {
     <main className={`app-shell${slug ? ' has-detail' : ''}`}>
       {listError ? (
         <section className="fatal-error" role="alert">
-          <h1>�ԴἹ��������</h1>
+          <h1>เปิดแผนที่ไม่ได้</h1>
           <p>{listError}</p>
-          <button type="button" onClick={() => window.location.reload()}>�ͧ����</button>
+          <button type="button" onClick={() => window.location.reload()}>ลองใหม่</button>
         </section>
       ) : (
         <>
@@ -471,4 +472,3 @@ export default function App() {
     </main>
   );
 }
-

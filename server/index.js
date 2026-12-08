@@ -225,7 +225,7 @@ app.post('/api/support-venues', rateLimit({ windowMs: 15 * 60 * 1000, max: 20, k
       external_product_url: productUrl, external_product_label: boundedText(body.external_product_label, 120),
       image_path: storedImage, image_author: imageAuthor, image_license: imageLicense,
       image_source_url: imageSourceUrl,
-      independence_notice: boundedText(body.independence_notice, 240) || '����������� �������᷹���;ѹ��Եâͧ�ǹ�ѵ��',
+      independence_notice: boundedText(body.independence_notice, 240) || 'ข้อมูลอิสระ ไม่ใช่ตัวแทนหรือพันธมิตรของสวนสัตว์',
     }, request.curatorSession.sub);
     return response.status(201).json({ venue });
   } catch (error) {
@@ -272,4 +272,3 @@ process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
 
 export { app };
-

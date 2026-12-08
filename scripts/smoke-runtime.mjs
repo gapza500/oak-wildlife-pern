@@ -119,4 +119,3 @@ console.log(JSON.stringify({
   assets,
   api: { status: api.status, mode: apiMode },
 }, null, 2));
-

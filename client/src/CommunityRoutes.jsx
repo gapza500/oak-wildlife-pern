@@ -181,7 +181,8 @@ function LoginRoute() {
   async function login(event) {
     event.preventDefault();
     setMessage('');
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const response = await fetch('/api/member/login', {
       method: 'POST',
       credentials: 'same-origin',
@@ -189,7 +190,7 @@ function LoginRoute() {
       body: JSON.stringify({ username: form.get('username'), password: form.get('password') }),
     });
     const payload = await response.json();
-    event.currentTarget.reset();
+    formElement.reset();
     if (!response.ok) {
       setMessage(payload.error || 'เข้าสู่ระบบไม่สำเร็จ');
       return;
