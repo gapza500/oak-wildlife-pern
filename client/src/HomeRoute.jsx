@@ -24,6 +24,11 @@ export default function HomeRoute() {
         <p className="home-kicker">จากผืนป่าถึงชายฝั่ง</p>
         <h1 id="home-title" data-route-title tabIndex="-1">สำรวจ<br />สัตว์ป่าไทย</h1>
         <p className="home-lede">เลือกสถานี อ่านหลักฐาน และสังเกตว่าการกระทำของคนสัมพันธ์กับสัตว์ป่าอย่างไร ทุกส่วนเป็นการเรียนรู้ ไม่ใช่เกมหรือข้อมูลตำแหน่งสัตว์จริง</p>
+        <ol className="home-journey" aria-label="เส้นทางแนะนำ">
+          <li><strong>01</strong><span>เลือกพื้นที่บนแผนที่</span></li>
+          <li><strong>02</strong><span>เปิดหลักฐานของสถานี</span></li>
+          <li><strong>03</strong><span>กลับมาดูสิ่งที่สำรวจแล้ว</span></li>
+        </ol>
         <nav id="home-destinations" className="home-destinations" aria-label="เลือกสิ่งที่ต้องการสำรวจ">
           {destinations.map((destination) => <Link className={`home-destination${destination.primary ? ' is-primary' : ''}`} to={destination.href} key={destination.href}>
             <span className="home-step" aria-hidden="true">{destination.number}</span>
