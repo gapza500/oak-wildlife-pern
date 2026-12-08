@@ -13,7 +13,12 @@ const moreLinks = [
   { to: '/quiz', label: 'ทบทวนหลักฐาน' },
   { to: '/passport', label: 'สมุดเยี่ยมชม' },
   { to: '/activities', label: 'กิจกรรมเรียนรู้' },
+  { to: '/showtime', label: 'เรื่องที่เปิดดูได้' },
+  { to: '/tickets', label: 'ตัวประมาณค่าใช้จ่าย' },
   { to: '/more', label: 'ภาพรวมของฉัน' },
+  { to: '/membership', label: 'การสนับสนุน' },
+  { to: '/adopt', label: 'เรียนรู้การอุปถัมภ์' },
+  { to: '/login', label: 'เข้าสู่ระบบสมาชิก' },
 ];
 
 let previousRoute = null;
