@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS support_venues (
   image_author text,
   image_license text,
   image_source_url text CHECK (image_source_url IS NULL OR image_source_url ~ '^https://'),
-  independence_notice text NOT NULL DEFAULT '��¡������� ������繵��᷹���;ѹ��Եâͧ�ǹ�ѵ��',
+  independence_notice text NOT NULL DEFAULT 'รายการอิสระ ไม่ได้เป็นตัวแทนหรือพันธมิตรของสวนสัตว์',
   is_published boolean NOT NULL DEFAULT true,
   created_by text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now(),
@@ -42,7 +42,7 @@ INSERT INTO support_venues (
   image_path, image_author, image_license, image_source_url,
   created_by
 ) VALUES (
-  'khao-kheow', '�ǹ�ѵ���Դ������', '�ź���', 13.21400, 101.05600,
+  'khao-kheow', 'สวนสัตว์เปิดเขาเขียว', 'ชลบุรี', 13.21400, 101.05600,
   'https://khaokheow.zoothailand.org/',
   NULL, NULL, false,
   NULL, NULL,
