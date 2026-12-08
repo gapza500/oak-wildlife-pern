@@ -9,6 +9,10 @@ import {
 import CuratorPage from './CuratorPage';
 import { SupportLayerToggle, SupportVenueCard, SupportVenuePins } from './SupportShopUI';
 import AvenzooFeatureRouter from './AvenzooRoutes';
+import HomeRoute from './HomeRoute';
+import CameraRoute from './CameraRoute';
+import VisitorInfoRoutes from './VisitorInfoRoutes';
+import CommunityRoutes from './CommunityRoutes';
 
 const zoneNames = {
   wildlife: '�Ҿ����ѵ������',
@@ -417,9 +421,17 @@ export default function App() {
     return () => document.removeEventListener('keydown', onKeyDown);
   });
 
+  if (location.pathname === '/home') return <HomeRoute />;
+  if (location.pathname === '/ar') return <CameraRoute />;
   if (location.pathname === '/curator') return <CuratorPage />;
   if (['/animals', '/quiz', '/passport'].includes(location.pathname)) {
     return <AvenzooFeatureRouter pathname={location.pathname} />;
+  }
+  if (['/activities', '/showtime', '/tickets'].includes(location.pathname)) {
+    return <VisitorInfoRoutes pathname={location.pathname} />;
+  }
+  if (['/more', '/membership', '/adopt', '/login'].includes(location.pathname)) {
+    return <CommunityRoutes pathname={location.pathname} />;
   }
 
   return (

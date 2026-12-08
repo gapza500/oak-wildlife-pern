@@ -1,0 +1,455 @@
+:root {
+  --visitor-paper: #f5f0e2;
+  --visitor-ink: #173328;
+  --visitor-forest: #24513f;
+  --visitor-orange: #b05d2a;
+  --visitor-line: #b9c1b2;
+  --visitor-panel: #ebe5d5;
+  --visitor-white: #fffdf6;
+}
+
+.visitor-page {
+  min-height: 100vh;
+  padding: 0 clamp(1rem, 5vw, 5rem) 4rem;
+  color: var(--visitor-ink);
+  background: var(--visitor-paper);
+  font-family: "Noto Sans Thai", "Leelawadee UI", sans-serif;
+}
+
+.visitor-page *,
+.visitor-page *::before,
+.visitor-page *::after {
+  box-sizing: border-box;
+}
+
+.visitor-page :focus-visible {
+  outline: 3px solid var(--visitor-orange);
+  outline-offset: 3px;
+}
+
+.visitor-skip {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 1rem;
+  padding: .65rem 1rem;
+  color: var(--visitor-ink);
+  background: white;
+  transform: translateY(-140%);
+}
+
+.visitor-skip:focus {
+  transform: none;
+}
+
+.visitor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--visitor-line);
+}
+
+.visitor-wordmark {
+  color: var(--visitor-ink);
+  font: 700 2rem/1 Georgia, serif;
+  text-decoration: none;
+}
+
+.visitor-wordmark span {
+  color: var(--visitor-orange);
+}
+
+.visitor-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .25rem 1rem;
+}
+
+.visitor-header nav a {
+  color: var(--visitor-ink);
+  font-size: .84rem;
+  font-weight: 800;
+}
+
+.visitor-heading {
+  max-width: 66rem;
+  padding: clamp(2rem, 6vw, 4.5rem) 0 2rem;
+}
+
+.visitor-heading:focus {
+  outline: 0;
+}
+
+.visitor-heading > p {
+  margin: 0 0 .45rem;
+  color: #52655c;
+  font-size: .78rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.visitor-heading h1 {
+  max-width: 18ch;
+  margin: 0;
+  font: 500 clamp(2.4rem, 6vw, 5.5rem)/1.04 Georgia, "Noto Serif Thai", serif;
+  letter-spacing: -.035em;
+}
+
+.visitor-intro {
+  max-width: 48rem;
+  margin-top: 1.25rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.visitor-intro p {
+  margin: .35rem 0;
+}
+
+.visitor-honesty,
+.visitor-warning {
+  padding: .8rem 1rem;
+  border-left: 4px solid var(--visitor-orange);
+  background: var(--visitor-white);
+}
+
+.visitor-warning {
+  border-color: #9c3f2f;
+  background: #f4dcd3;
+}
+
+.visitor-section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--visitor-line);
+}
+
+.visitor-section-heading h2 {
+  margin: 0 0 .7rem;
+  font: 500 clamp(1.4rem, 3vw, 2.1rem)/1.25 Georgia, "Noto Serif Thai", serif;
+}
+
+.visitor-section-heading p {
+  margin: 0 0 .7rem;
+  color: #52655c;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.visitor-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.visitor-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 21rem;
+  padding: 1rem;
+  border-top: 4px solid var(--visitor-forest);
+  background: var(--visitor-panel);
+}
+
+.visitor-index {
+  color: #6c776f;
+  font: 700 .75rem/1 Georgia, serif;
+}
+
+.visitor-card h3,
+.visitor-story-list h3 {
+  margin: .7rem 0;
+  font: 500 1.45rem/1.25 Georgia, "Noto Serif Thai", serif;
+}
+
+.visitor-card > p {
+  line-height: 1.65;
+}
+
+.visitor-card-actions {
+  display: grid;
+  gap: .55rem;
+  margin-top: 1rem;
+}
+
+.visitor-card a,
+.visitor-card button,
+.visitor-callout a,
+.visitor-reset,
+.visitor-total a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: .65rem .85rem;
+  border: 1px solid var(--visitor-forest);
+  color: var(--visitor-ink);
+  background: transparent;
+  font: inherit;
+  font-weight: 850;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.visitor-card a,
+.visitor-callout a,
+.visitor-total a {
+  color: white;
+  background: var(--visitor-forest);
+}
+
+.visitor-card button[aria-pressed="true"] {
+  background: #dae2ba;
+}
+
+.visitor-alert {
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  border: 1px solid #a34d3a;
+  background: #f4dcd3;
+}
+
+.visitor-story-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--visitor-line);
+}
+
+.visitor-story-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--visitor-line);
+}
+
+.visitor-story-list span {
+  color: #52655c;
+  font-size: .76rem;
+  font-weight: 850;
+}
+
+.visitor-story-list h3 {
+  margin: .3rem 0 0;
+}
+
+.visitor-story-list a {
+  color: var(--visitor-forest);
+  font-weight: 850;
+}
+
+.visitor-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  color: white;
+  background: var(--visitor-forest);
+}
+
+.visitor-callout h2,
+.visitor-callout p {
+  margin: .25rem 0;
+}
+
+.visitor-callout-label {
+  color: #dbe5d9;
+  font-size: .74rem;
+  font-weight: 850;
+  letter-spacing: .05em;
+}
+
+.visitor-callout a {
+  border-color: white;
+  background: transparent;
+}
+
+.visitor-estimator {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, .65fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.visitor-estimator-form {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--visitor-line);
+  background: var(--visitor-white);
+}
+
+.visitor-quantity-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--visitor-line);
+}
+
+.visitor-quantity-row label {
+  display: grid;
+  gap: .25rem;
+}
+
+.visitor-quantity-row label span {
+  color: #52655c;
+  font-size: .78rem;
+}
+
+.visitor-stepper {
+  display: grid;
+  grid-template-columns: 2.8rem 4rem 2.8rem;
+  align-items: stretch;
+}
+
+.visitor-stepper button,
+.visitor-stepper input {
+  min-height: 2.8rem;
+  border: 1px solid #77867c;
+  color: var(--visitor-ink);
+  background: white;
+  font: inherit;
+  text-align: center;
+}
+
+.visitor-stepper button {
+  cursor: pointer;
+}
+
+.visitor-stepper button:disabled {
+  color: #7e897f;
+  cursor: default;
+}
+
+.visitor-stepper input {
+  width: 100%;
+  border-right: 0;
+  border-left: 0;
+  border-radius: 0;
+}
+
+.visitor-reset {
+  margin-top: 1rem;
+}
+
+.visitor-total {
+  position: sticky;
+  top: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: white;
+  background: var(--visitor-forest);
+}
+
+.visitor-total > p {
+  margin: 0;
+  color: #dbe5d9;
+  font-size: .78rem;
+  font-weight: 850;
+}
+
+.visitor-total output {
+  display: block;
+  margin: .5rem 0 1rem;
+  font: 600 clamp(3rem, 7vw, 5rem)/1 Georgia, "Noto Serif Thai", serif;
+}
+
+.visitor-total output span {
+  font: 800 1rem/1 "Noto Sans Thai", sans-serif;
+}
+
+.visitor-total ul {
+  padding-left: 1.3rem;
+  line-height: 1.7;
+}
+
+.visitor-total a {
+  border-color: white;
+  background: transparent;
+}
+
+.visitor-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--visitor-line);
+  color: #52655c;
+  font-size: .78rem;
+}
+
+.visitor-footer a {
+  color: var(--visitor-forest);
+  font-weight: 850;
+}
+
+@media (max-width: 820px) {
+  .visitor-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .visitor-card {
+    min-height: 0;
+  }
+
+  .visitor-estimator {
+    grid-template-columns: 1fr;
+  }
+
+  .visitor-total {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .visitor-header {
+    align-items: flex-start;
+  }
+
+  .visitor-header nav {
+    display: grid;
+    text-align: right;
+  }
+
+  .visitor-section-heading,
+  .visitor-callout,
+  .visitor-footer {
+    display: grid;
+  }
+
+  .visitor-story-list li,
+  .visitor-quantity-row {
+    grid-template-columns: 1fr;
+  }
+
+  .visitor-story-list a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+  }
+
+  .visitor-stepper {
+    grid-template-columns: 3rem minmax(4rem, 1fr) 3rem;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visitor-page *,
+  .visitor-page *::before,
+  .visitor-page *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
