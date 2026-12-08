@@ -1,17 +1,17 @@
 # Oak Wildlife Exhibit · Avenzoo PERN
 
-This branch is the editable presentation build: React UI, Express API, and PostgreSQL. The default branch is the earlier exhibit baseline. The separate private deployment repository controls the live Render service; the `render.yaml` in this editable repository is a legacy example and **must not be applied to the live service**.
+This is the editable presentation build: React UI, Express API, and PostgreSQL. The separate private deployment repository controls the live Render service; the `render.yaml` in this editable repository is a legacy example and **must not be applied to the live service**.
 
 - [13 migrated pages and limits](AVENZOO-MIGRATION.md)
 - [Example environment file](.env.example)
 - [Local member → curator → approved Shopee link demo](SUPPORT-DEMO.md)
 
-## Run this branch locally
+## Run locally
 
-Use Node.js 22 or later and a disposable local PostgreSQL database named `oak_wildlife`. Clone the presentation branch:
+Use Node.js 22 or later and a disposable local PostgreSQL database named `oak_wildlife`. Clone the repository:
 
 ```sh
-git clone --branch codex/avenzoo-pern-integration-r1 https://github.com/gapza500/oak-wildlife-pern.git
+git clone https://github.com/gapza500/oak-wildlife-pern.git
 cd oak-wildlife-pern
 cp .env.example .env
 ```
