@@ -36,6 +36,13 @@ const deepLink = await request('/preview/exhibit/exhibits/seagrass');
 assert(deepLink.status === 200, `deep link returned ${deepLink.status}`);
 assert(deepLink.body === entry.body, 'deep link did not return the same SPA shell');
 
+const featureRoutes = ['/preview/exhibit/animals?zone=wildlife', '/preview/exhibit/quiz', '/preview/exhibit/passport', '/preview/exhibit/curator'];
+for (const pathname of featureRoutes) {
+  const feature = await request(pathname);
+  assert(feature.status === 200, `${pathname} returned ${feature.status}`);
+  assert(feature.body === entry.body, `${pathname} did not return the same SPA shell`);
+}
+
 const assetPaths = [...entry.body.matchAll(/(?:src|href)="(\/preview\/exhibit\/assets\/[^"]+)"/g)]
   .map((match) => match[1]);
 assert(assetPaths.length >= 2, 'entry did not reference the built JS and CSS assets');
@@ -94,6 +101,8 @@ console.log(JSON.stringify({
   legacyRoutes: ['/preview/', '/preview/play/'].map((pathname) => ({ pathname, status: 404 })),
   entry: { status: entry.status, contentType: entry.contentType },
   deepLink: { status: deepLink.status, sameShell: true },
+  featureRoutes: featureRoutes.map((pathname) => ({ pathname, status: 200, sameShell: true })),
   assets,
   api: { status: api.status, mode: apiMode },
 }, null, 2));
+
