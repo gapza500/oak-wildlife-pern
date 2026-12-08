@@ -10,7 +10,7 @@ Editable PERN source for the Thai wildlife exhibition. This repository is indepe
 
 ## Run on your computer
 
-1. Clone this repository. Access to the private repository is required.
+1. Clone this repository: `git clone https://github.com/gapza500/oak-wildlife-pern.git`. The public repository can be cloned without an invitation.
 2. Use Node.js 22 or later and create a **fresh local PostgreSQL database** named `oak_wildlife`.
 3. Set `DATABASE_URL` in your shell to that local database's connection string. Do not commit it or use credentials from the deployed site.
 4. Run:
