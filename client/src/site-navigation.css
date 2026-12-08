@@ -111,6 +111,8 @@
   right: 0;
   display: grid;
   width: 13.5rem;
+  max-height: min(30rem, 70vh);
+  overflow-y: auto;
   padding: .45rem;
   border: 1px solid rgba(27, 58, 46, .22);
   border-radius: .55rem;
