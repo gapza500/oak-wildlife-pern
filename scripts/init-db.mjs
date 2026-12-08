@@ -13,6 +13,7 @@ const sqlFiles = [
   'db/003_macaque_food.sql',
   'db/004_c6_exhibit_facts.sql',
 ];
+const additiveMigrations = ['db/005_support_venues.sql'];
 
 if (!process.env.DATABASE_URL) {
   throw new Error('DATABASE_URL is required');
@@ -35,8 +36,7 @@ try {
     if (count !== 6) {
       throw new Error(`Expected 6 existing exhibits, found ${count}; refusing to overwrite`);
     }
-    console.log('Database already contains 6 exhibits; seed skipped.');
-    process.exitCode = 0;
+    console.log('Database already contains 6 exhibits; base seed skipped.');
   } else {
     await client.query('BEGIN');
     for (const relativePath of sqlFiles) {
@@ -49,9 +49,15 @@ try {
     await client.query('COMMIT');
     console.log('Database initialized with 6 exhibits.');
   }
+  for (const relativePath of additiveMigrations) {
+    const sql = await fs.readFile(path.join(root, relativePath), 'utf8');
+    await client.query(sql);
+    console.log(`Applied additive migration ${relativePath}`);
+  }
 } catch (error) {
   await client.query('ROLLBACK').catch(() => {});
   throw error;
 } finally {
   await client.end().catch(() => {});
 }
+

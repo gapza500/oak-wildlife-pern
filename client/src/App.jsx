@@ -6,6 +6,13 @@ import {
   STATION_ANCHORS,
   projectGeoPoint,
 } from './mapProjection';
+import CuratorPage from './CuratorPage';
+import { SupportLayerToggle, SupportVenueCard, SupportVenuePins } from './SupportShopUI';
+import AvenzooFeatureRouter from './AvenzooRoutes';
+import HomeRoute from './HomeRoute';
+import CameraRoute from './CameraRoute';
+import VisitorInfoRoutes from './VisitorInfoRoutes';
+import CommunityRoutes from './CommunityRoutes';
 
 const zoneNames = {
   wildlife: 'ภาพรวมสัตว์ป่าไทย',
@@ -34,7 +41,7 @@ const stationMetaLegacy = {
 // These are public place anchors, never wildlife occurrence coordinates.
 const stationMeta = STATION_ANCHORS;
 
-function MapScene({ exhibits, onOpen, activeSlug, activeDetail, buttonRefs }) {
+function MapScene({ exhibits, onOpen, activeSlug, activeDetail, buttonRefs, support }) {
   const mapStops = exhibits.filter((exhibit) => stationMeta[exhibit.slug]);
 
   return (
@@ -112,6 +119,15 @@ function MapScene({ exhibits, onOpen, activeSlug, activeDetail, buttonRefs }) {
           })}
         </div>
 
+        {support.enabled && (
+          <SupportVenuePins
+            venues={support.venues}
+            selectedId={support.selected?.id}
+            projectPoint={projectGeoPoint}
+            onSelect={support.onSelect}
+          />
+        )}
+
         <p className="map-caption">Natural Earth 1:10m</p>
       </div>
 
@@ -135,6 +151,7 @@ function MapScene({ exhibits, onOpen, activeSlug, activeDetail, buttonRefs }) {
             ))}
           </ol>
         </nav>
+        <SupportLayerToggle enabled={support.enabled} onChange={support.onToggle} />
       </div>
 
       <footer className="map-attribution" aria-label="เครดิตและขอบเขตแผนที่">
@@ -232,10 +249,16 @@ export default function App() {
   const [detail, setDetail] = useState(null);
   const [detailError, setDetailError] = useState('');
   const [loadingDetail, setLoadingDetail] = useState(false);
+  const [supportVenues, setSupportVenues] = useState([]);
+  const [supportEnabled, setSupportEnabled] = useState(false);
+  const [selectedSupport, setSelectedSupport] = useState(null);
+  const [memberAuth, setMemberAuth] = useState({ authenticated: false });
   const buttonRefs = useRef({});
   const panelRef = useRef(null);
   const activeDetailSlug = useRef(slug || null);
   const openerBySlug = useRef({});
+  const supportOpener = useRef(null);
+  const pendingSupportFocus = useRef(false);
 
   const validSlug = useMemo(() => exhibits.some((item) => item.slug === slug), [exhibits, slug]);
 
@@ -250,6 +273,21 @@ export default function App() {
       .catch(() => { if (!cancelled) setListError('โหลดแผนที่นิทรรศการจากฐานข้อมูลไม่ได้ กรุณาลองใหม่'); });
     return () => { cancelled = true; };
   }, []);
+
+  // Refresh the member CSRF state when returning from the dedicated login route.
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([
+      fetch('/api/support-venues').then((response) => response.ok ? response.json() : { venues: [] }),
+      fetch('/api/member/session', { credentials: 'same-origin' }).then((response) => response.ok ? response.json() : { authenticated: false }),
+    ]).then(([venues, session]) => {
+      if (!cancelled) {
+        setSupportVenues(venues.venues || []);
+        setMemberAuth(session);
+      }
+    });
+    return () => { cancelled = true; };
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!slug) {
@@ -317,6 +355,12 @@ export default function App() {
     return undefined;
   }, [detail, slug]);
 
+  useLayoutEffect(() => {
+    if (selectedSupport || !pendingSupportFocus.current) return;
+    if (supportOpener.current?.isConnected) supportOpener.current.focus({ preventScroll: true });
+    pendingSupportFocus.current = false;
+  }, [selectedSupport]);
+
   function openExhibit(nextSlug, opener) {
     const actualOpener = opener || buttonRefs.current[nextSlug] || null;
     activeDetailSlug.current = nextSlug;
@@ -340,6 +384,36 @@ export default function App() {
     });
   }
 
+  function openSupport(venue, opener) {
+    supportOpener.current = opener;
+    setSelectedSupport(venue);
+  }
+
+  function closeSupport() {
+    pendingSupportFocus.current = true;
+    setSelectedSupport(null);
+  }
+
+  async function memberLogin(credentials) {
+    const response = await fetch('/api/member/login', {
+      method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(credentials),
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || 'LOGIN_FAILED');
+    setMemberAuth(payload);
+  }
+
+  async function submitSuggestion({ venueId, url }) {
+    const response = await fetch(`/api/support-venues/${venueId}/suggestions`, {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'content-type': 'application/json', 'x-csrf-token': memberAuth.csrf },
+      body: JSON.stringify({ url }),
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || 'SUGGESTION_FAILED');
+    return payload;
+  }
+
   useEffect(() => {
     function onKeyDown(event) {
       if (event.key === 'Escape' && slug) closeExhibit();
@@ -347,6 +421,19 @@ export default function App() {
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   });
+
+  if (location.pathname === '/home') return <HomeRoute />;
+  if (location.pathname === '/ar') return <CameraRoute />;
+  if (location.pathname === '/curator') return <CuratorPage />;
+  if (['/animals', '/quiz', '/passport'].includes(location.pathname)) {
+    return <AvenzooFeatureRouter pathname={location.pathname} />;
+  }
+  if (['/activities', '/showtime', '/tickets'].includes(location.pathname)) {
+    return <VisitorInfoRoutes pathname={location.pathname} />;
+  }
+  if (['/more', '/membership', '/adopt', '/login'].includes(location.pathname)) {
+    return <CommunityRoutes pathname={location.pathname} />;
+  }
 
   return (
     <main className={`app-shell${slug ? ' has-detail' : ''}`}>
@@ -358,8 +445,28 @@ export default function App() {
         </section>
       ) : (
         <>
-          <MapScene exhibits={exhibits} onOpen={openExhibit} activeSlug={validSlug ? slug : null} activeDetail={detail} buttonRefs={buttonRefs} />
+          <MapScene
+            exhibits={exhibits}
+            onOpen={openExhibit}
+            activeSlug={validSlug ? slug : null}
+            activeDetail={detail}
+            buttonRefs={buttonRefs}
+            support={{
+              venues: supportVenues,
+              enabled: supportEnabled,
+              selected: selectedSupport,
+              onToggle: (enabled) => { setSupportEnabled(enabled); if (!enabled) setSelectedSupport(null); },
+              onSelect: openSupport,
+            }}
+          />
           <ExhibitPanel detail={detail} loadingDetail={loadingDetail} detailError={detailError} onClose={closeExhibit} panelRef={panelRef} />
+          <SupportVenueCard
+            venue={selectedSupport}
+            onClose={closeSupport}
+            memberAuth={memberAuth}
+            onMemberLogin={memberLogin}
+            onSubmitSuggestion={submitSuggestion}
+          />
         </>
       )}
     </main>

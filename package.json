@@ -7,10 +7,15 @@
     "node": ">=22"
   },
   "scripts": {
+    "prebuild": "node scripts/check-source-text.mjs",
     "build": "vite build",
     "start": "node server/index.js",
     "db:init": "node scripts/init-db.mjs",
-    "test": "node scripts/smoke-runtime.mjs"
+    "auth:hash": "node scripts/hash-curator-password.mjs",
+    "test": "node scripts/smoke-runtime.mjs",
+    "test:text": "node scripts/check-source-text.mjs",
+    "test:support": "node scripts/smoke-support.mjs",
+    "test:auth-boundaries": "node scripts/smoke-auth-boundaries.mjs"
   },
   "dependencies": {
     "express": "4.22.3",
