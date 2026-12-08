@@ -1,23 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './community-routes.css';
+import SiteNavigation from './SiteNavigation';
+
+const INTEREST_KEY = 'oak-visitor-activity-interest-v1';
 
 function CommunityShell({ eyebrow, title, children }) {
   return (
     <main className="community-page">
       <a className="community-skip" href="#community-main">ข้ามไปเนื้อหา</a>
-      <header className="community-header">
-        <Link className="community-wordmark" to="/">Avenzoo<span aria-hidden="true">.</span></Link>
-        <nav aria-label="เมนูส่วนร่วม">
-          <Link to="/more">ภาพรวมของฉัน</Link>
-          <Link to="/membership">เรียนรู้การสนับสนุน</Link>
-          <Link to="/adopt">อนุรักษ์อย่างรับผิดชอบ</Link>
-          <Link to="/login">เข้าสู่ระบบ</Link>
-        </nav>
-      </header>
+      <SiteNavigation />
       <section className="community-title" id="community-main" tabIndex="-1">
         <p>{eyebrow}</p>
-        <h1>{title}</h1>
+        <h1 data-route-title tabIndex="-1">{title}</h1>
       </section>
       {children}
     </main>
@@ -37,7 +32,7 @@ function MoreRoute() {
   const [snapshot, setSnapshot] = useState(() => ({
     quiz: readJson('oak-quiz-last-v1', null),
     visits: readJson('oak-digital-visits-v1', []),
-    interests: readJson('oak-activity-interests-v1', []),
+    interests: readJson(INTEREST_KEY, []),
   }));
 
   useEffect(() => {
@@ -45,7 +40,7 @@ function MoreRoute() {
       setSnapshot({
         quiz: readJson('oak-quiz-last-v1', null),
         visits: readJson('oak-digital-visits-v1', []),
-        interests: readJson('oak-activity-interests-v1', []),
+        interests: readJson(INTEREST_KEY, []),
       });
     }
     window.addEventListener('storage', refresh);

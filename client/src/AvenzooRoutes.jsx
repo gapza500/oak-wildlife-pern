@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import './avenzoo-routes.css';
+import SiteNavigation from './SiteNavigation';
 
 const ZONES = {
   wildlife: 'ภาพรวมสัตว์ป่าไทย',
@@ -32,18 +33,10 @@ function Shell({ title, eyebrow, children }) {
   return (
     <main className="av-page">
       <a className="av-skip" href="#av-main">ข้ามไปเนื้อหา</a>
-      <header className="av-header">
-        <Link className="av-wordmark" to="/home">Avenzoo<span aria-hidden="true">.</span></Link>
-        <nav aria-label="ส่วนหลัก">
-          <Link to="/">แผนที่</Link>
-          <Link to="/animals">สัตว์</Link>
-          <Link to="/quiz">ทบทวน</Link>
-          <Link to="/passport">สมุดเยี่ยมชม</Link>
-        </nav>
-      </header>
+      <SiteNavigation />
       <section className="av-title" id="av-main" tabIndex="-1">
         <p>{eyebrow}</p>
-        <h1>{title}</h1>
+        <h1 data-route-title tabIndex="-1">{title}</h1>
       </section>
       {children}
     </main>

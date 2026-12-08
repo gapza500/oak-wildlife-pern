@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import './visitor-info-routes.css';
+import SiteNavigation from './SiteNavigation';
 
 const INTEREST_KEY = 'oak-visitor-activity-interest-v1';
 
@@ -53,19 +54,11 @@ function VisitorInfoShell({ eyebrow, title, intro, children }) {
   return (
     <main className="visitor-page">
       <a className="visitor-skip" href="#visitor-main">ข้ามไปเนื้อหา</a>
-      <header className="visitor-header">
-        <Link className="visitor-wordmark" to="/home">Avenzoo<span aria-hidden="true">.</span></Link>
-        <nav aria-label="เมนูข้อมูลผู้เข้าชม">
-          <Link to="/">แผนที่</Link>
-          <Link to="/activities">กิจกรรม</Link>
-          <Link to="/showtime">รอบการเรียนรู้</Link>
-          <Link to="/tickets">ประมาณค่าใช้จ่าย</Link>
-        </nav>
-      </header>
+      <SiteNavigation />
 
       <section className="visitor-heading" id="visitor-main" tabIndex="-1">
         <p>{eyebrow}</p>
-        <h1>{title}</h1>
+        <h1 data-route-title tabIndex="-1">{title}</h1>
         <div className="visitor-intro">{intro}</div>
       </section>
 

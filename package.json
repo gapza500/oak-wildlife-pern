@@ -15,7 +15,8 @@
     "test": "node scripts/smoke-runtime.mjs",
     "test:text": "node scripts/check-source-text.mjs",
     "test:support": "node scripts/smoke-support.mjs",
-    "test:auth-boundaries": "node scripts/smoke-auth-boundaries.mjs"
+    "test:auth-boundaries": "node scripts/smoke-auth-boundaries.mjs",
+    "test:navigation": "node scripts/check-navigation.mjs"
   },
   "dependencies": {
     "express": "4.22.3",
