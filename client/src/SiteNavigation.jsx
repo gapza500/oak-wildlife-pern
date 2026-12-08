@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './site-navigation.css';
 
@@ -35,6 +35,7 @@ function BackContext({ pathname }) {
 
 export default function SiteNavigation({ tone = 'light' }) {
   const { pathname } = useLocation();
+  const moreRef = useRef(null);
   const moreActive = moreLinks.some((item) => item.to === pathname);
 
   useLayoutEffect(() => {
@@ -45,6 +46,13 @@ export default function SiteNavigation({ tone = 'light' }) {
     if (!shouldMoveFocus) return;
     document.querySelector('[data-route-title]')?.focus({ preventScroll: true });
   }, [pathname]);
+
+  function closeMoreOnEscape(event) {
+    if (event.key !== 'Escape' || !moreRef.current?.open) return;
+    event.preventDefault();
+    moreRef.current.open = false;
+    moreRef.current.querySelector('summary')?.focus();
+  }
 
   return (
     <div className={`site-nav-shell site-nav-${tone}`}>
@@ -68,7 +76,7 @@ export default function SiteNavigation({ tone = 'light' }) {
             );
           })}
         </div>
-        <details className="site-more">
+        <details className="site-more" ref={moreRef} onKeyDown={closeMoreOnEscape}>
           <summary aria-current={moreActive ? 'page' : undefined}>เพิ่มเติม</summary>
           <div>
             {moreLinks.map((item) => (
