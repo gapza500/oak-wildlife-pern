@@ -181,3 +181,11 @@
 @media (prefers-reduced-motion: reduce) {
   .site-nav-shell * { scroll-behavior: auto !important; transition: none !important; }
 }
+
+@media (min-width: 761px) {
+  .map-stage > .site-nav-shell + .stage-heading { top: 6.35rem; }
+  .map-stage:has(> .site-nav-shell) .map-utilities { top: 6.35rem; }
+  .app-shell.has-detail .map-stage:has(> .site-nav-shell) .map-utilities {
+    top: auto;
+  }
+}
