@@ -34,7 +34,7 @@ export default function HomeRoute() {
             <span className="home-step" aria-hidden="true">{destination.number}</span>
             <span><strong>{destination.title}</strong><small>{destination.detail}</small></span>
             <span aria-hidden="true">→</span>
-          </a>)}
+          </Link>)}
         </nav>
       </div>
     </section>
