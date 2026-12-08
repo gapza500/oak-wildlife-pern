@@ -18,7 +18,7 @@ const navigation = files['client/src/SiteNavigation.jsx'];
 for (const route of ['/home', '/', '/ar', '/animals']) {
   assert(navigation.includes(`to: '${route}'`), `primary navigation is missing ${route}`);
 }
-for (const route of ['/quiz', '/passport', '/activities', '/more']) {
+for (const route of ['/quiz', '/passport', '/activities', '/showtime', '/tickets', '/more', '/membership', '/adopt', '/login']) {
   assert(navigation.includes(`to: '${route}'`), `secondary navigation is missing ${route}`);
 }
 
@@ -35,12 +35,13 @@ assert(activityKey && activityKey === summaryKey, 'Activities and More must shar
 assert(files['client/src/CommunityRoutes.jsx'].includes('interests: readJson(INTEREST_KEY, [])'), 'More does not read the shared activity key');
 
 assert(!files['client/src/HomeRoute.jsx'].includes('href="/preview/exhibit'), 'home contains a hard-coded basename link');
+assert(!files['client/src/HomeRoute.jsx'].includes('</a>)}'), 'home destination links have mismatched closing tags');
 assert(!files['client/src/CameraRoute.jsx'].includes('href="/preview/exhibit'), 'camera contains a hard-coded basename link');
 
 console.log(JSON.stringify({
   result: 'PASS',
   primaryRoutes: 4,
-  secondaryRoutes: 4,
+  secondaryRoutes: 9,
   sharedShells: 6,
   activityInterestKey: activityKey,
 }, null, 2));
