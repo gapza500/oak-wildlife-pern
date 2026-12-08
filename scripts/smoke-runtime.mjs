@@ -36,7 +36,21 @@ const deepLink = await request('/preview/exhibit/exhibits/seagrass');
 assert(deepLink.status === 200, `deep link returned ${deepLink.status}`);
 assert(deepLink.body === entry.body, 'deep link did not return the same SPA shell');
 
-const featureRoutes = ['/preview/exhibit/animals?zone=wildlife', '/preview/exhibit/quiz', '/preview/exhibit/passport', '/preview/exhibit/curator'];
+const featureRoutes = [
+  '/preview/exhibit/home',
+  '/preview/exhibit/ar',
+  '/preview/exhibit/animals?zone=wildlife',
+  '/preview/exhibit/quiz',
+  '/preview/exhibit/passport',
+  '/preview/exhibit/more',
+  '/preview/exhibit/activities',
+  '/preview/exhibit/showtime',
+  '/preview/exhibit/tickets',
+  '/preview/exhibit/login',
+  '/preview/exhibit/membership',
+  '/preview/exhibit/adopt',
+  '/preview/exhibit/curator',
+];
 for (const pathname of featureRoutes) {
   const feature = await request(pathname);
   assert(feature.status === 200, `${pathname} returned ${feature.status}`);
