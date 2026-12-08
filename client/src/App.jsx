@@ -13,6 +13,7 @@ import HomeRoute from './HomeRoute';
 import CameraRoute from './CameraRoute';
 import VisitorInfoRoutes from './VisitorInfoRoutes';
 import CommunityRoutes from './CommunityRoutes';
+import SiteNavigation from './SiteNavigation';
 
 const zoneNames = {
   wildlife: 'ภาพรวมสัตว์ป่าไทย',
@@ -46,8 +47,9 @@ function MapScene({ exhibits, onOpen, activeSlug, activeDetail, buttonRefs, supp
 
   return (
     <section className="map-stage" aria-labelledby="map-title">
+      <SiteNavigation tone="dark" />
       <header className="stage-heading">
-        <h1 id="map-title">อ่านประเทศไทย<br /><span className="no-break">จากถิ่นที่อยู่</span></h1>
+        <h1 id="map-title" data-route-title tabIndex="-1">อ่านประเทศไทย<br /><span className="no-break">จากถิ่นที่อยู่</span></h1>
         <p>ป่า น้ำจืด และชายฝั่ง คือจุดเริ่มของเรื่องแต่ละเรื่อง</p>
       </header>
 
