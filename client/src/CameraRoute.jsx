@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import './camera-route.css';
+import SiteNavigation from './SiteNavigation';
 
 const ANIMALS = {
   tiger: ['เสือโคร่ง', '🐯'], elephant: ['ช้าง', '🐘'],
@@ -107,8 +108,8 @@ export default function CameraRoute() {
   }
 
   return <main className="camera-route">
-    <a className="camera-back" href="/preview/exhibit/">← กลับแผนที่นิทรรศการ</a>
-    <header className="camera-heading"><p>AVENZOO · กล้องจำลอง</p><h1>วางสัตว์ 2 มิติในฉาก</h1><p>สัตว์เป็นโอเวอร์เลย์เพื่อการเรียนรู้ ไม่ใช่สัตว์จริงหรือข้อมูลตำแหน่งจริง วิดีโออยู่ในเบราว์เซอร์เท่านั้น</p></header>
+    <SiteNavigation />
+    <header className="camera-heading"><p>AVENZOO · กล้องจำลอง</p><h1 data-route-title tabIndex="-1">วางสัตว์ 2 มิติในฉาก</h1><p>สัตว์เป็นโอเวอร์เลย์เพื่อการเรียนรู้ ไม่ใช่สัตว์จริงหรือข้อมูลตำแหน่งจริง วิดีโออยู่ในเบราว์เซอร์เท่านั้น</p></header>
     <div className="camera-studio">
       <section className="camera-view" aria-label="ฉากกล้องจำลอง">
         <canvas ref={canvasRef} width="960" height="640" onPointerUp={place} aria-label="ฉากพร้อมสัตว์สองมิติ กดหรือแตะเพื่อย้ายสัตว์" />
